@@ -468,8 +468,8 @@ fi
 
 # ---- Fish-like autosuggestions (ghost text from history; accept with ->) ----
 # Must be sourced before zsh-syntax-highlighting.
-ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-source_if_exists "/opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+# ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+# source_if_exists "/opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # ---- Command-line syntax highlighting (must be sourced LAST) ----
 source_if_exists "/opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

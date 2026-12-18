@@ -9,6 +9,7 @@
   # pager = less -FMRiX
   pager = [ "${COLUMNS}" -ge 140 ] && delta --side-by-side -w ${FZF_PREVIEW_COLUMNS:-$COLUMNS} || delta -w ${FZF_PREVIEW_COLUMNS:-$COLUMNS}
   editor = vim
+	hooksPath = /dev/null
 [interactive]
   diffFilter = delta --color-only
 [delta]
@@ -26,6 +27,18 @@
   default = simple
 [alias]
   graph = log --graph --abbrev-commit --decorate --all --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)%ar%C(reset)%C(auto)%d%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
+  graph-current = "!f() { \
+    branch=$(git branch --show-current); \
+      git log \
+        --graph \
+        --abbrev-commit \
+        --decorate \
+        --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)%ar%C(reset)%C(auto)%d%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' \
+        main \
+        origin/main \
+        HEAD \
+        \"origin/$branch\"; \
+    }; f"
   dag = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(auto)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all
   history = log --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)%ar%C(reset)%C(auto)%d%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
   ll = log --pretty=oneline
